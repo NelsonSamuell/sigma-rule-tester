@@ -48,7 +48,7 @@ class Expectation:
 
 
 @dataclass
-class TestCase:
+class Case:
     """One case file entry: a rule bound to positive and negative evidence."""
 
     name: str
@@ -64,7 +64,7 @@ class TestCase:
 class CaseResult:
     """Outcome of running one test case."""
 
-    case: TestCase
+    case: Case
     rule_name: str
     status: Status
     reason: str = ""

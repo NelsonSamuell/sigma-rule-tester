@@ -1,0 +1,30 @@
+# Fixture suite. Paths are relative to the directory sigma-test runs in.
+name: whoami discovery
+rule: tests/fixtures/rules/simple_match.yml
+mapping: sysmon_evtx
+positives:
+  - tests/fixtures/events/positive.jsonl
+negatives:
+  - tests/fixtures/events/baseline.jsonl
+expect:
+  min_matches: 1
+  max_false_positives: 0
+---
+name: local account enumeration
+rule: tests/fixtures/rules/wildcard_and_not.yml
+mapping: sysmon_evtx
+positives:
+  - tests/fixtures/events/positive.jsonl
+negatives:
+  - tests/fixtures/events/baseline.jsonl
+expect:
+  min_matches: 2
+  max_false_positives: 0
+---
+name: encoded powershell
+rule: tests/fixtures/rules/unsupported_modifier.yml
+mapping: sysmon_evtx
+positives:
+  - tests/fixtures/events/positive.jsonl
+negatives:
+  - tests/fixtures/events/baseline.jsonl
