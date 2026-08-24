@@ -20,8 +20,5 @@ sigma-test = "sigma_harness.cli:main"
 [tool.setuptools]
 packages = ["sigma_harness"]
 
-[tool.setuptools.package-data]
-sigma_harness = []
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
