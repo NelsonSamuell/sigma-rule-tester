@@ -1,0 +1,103 @@
+name: sysmon_evtx
+description: Sysmon events exported from EVTX to JSON, with winlogbeat paths as fallbacks
+fields:
+  EventID:
+    - Event.System.EventID
+    - Event.System.EventID.#text
+    - winlog.event_id
+  Channel:
+    - Event.System.Channel
+    - winlog.channel
+  Computer:
+    - Event.System.Computer
+    - winlog.computer_name
+  Provider_Name:
+    - Event.System.Provider.@Name
+    - winlog.provider_name
+  UtcTime:
+    - Event.EventData.UtcTime
+    - winlog.event_data.UtcTime
+  Image:
+    - Event.EventData.Image
+    - winlog.event_data.Image
+  OriginalFileName:
+    - Event.EventData.OriginalFileName
+    - winlog.event_data.OriginalFileName
+  CommandLine:
+    - Event.EventData.CommandLine
+    - winlog.event_data.CommandLine
+  CurrentDirectory:
+    - Event.EventData.CurrentDirectory
+    - winlog.event_data.CurrentDirectory
+  User:
+    - Event.EventData.User
+    - winlog.event_data.User
+  LogonId:
+    - Event.EventData.LogonId
+    - winlog.event_data.LogonId
+  IntegrityLevel:
+    - Event.EventData.IntegrityLevel
+    - winlog.event_data.IntegrityLevel
+  Hashes:
+    - Event.EventData.Hashes
+    - winlog.event_data.Hashes
+  ProcessId:
+    - Event.EventData.ProcessId
+    - winlog.event_data.ProcessId
+  ProcessGuid:
+    - Event.EventData.ProcessGuid
+    - winlog.event_data.ProcessGuid
+  ParentImage:
+    - Event.EventData.ParentImage
+    - winlog.event_data.ParentImage
+  ParentCommandLine:
+    - Event.EventData.ParentCommandLine
+    - winlog.event_data.ParentCommandLine
+  ParentProcessId:
+    - Event.EventData.ParentProcessId
+    - winlog.event_data.ParentProcessId
+  TargetFilename:
+    - Event.EventData.TargetFilename
+    - winlog.event_data.TargetFilename
+  TargetObject:
+    - Event.EventData.TargetObject
+    - winlog.event_data.TargetObject
+  Details:
+    - Event.EventData.Details
+    - winlog.event_data.Details
+  ImageLoaded:
+    - Event.EventData.ImageLoaded
+    - winlog.event_data.ImageLoaded
+  Signed:
+    - Event.EventData.Signed
+    - winlog.event_data.Signed
+  TargetImage:
+    - Event.EventData.TargetImage
+    - winlog.event_data.TargetImage
+  GrantedAccess:
+    - Event.EventData.GrantedAccess
+    - winlog.event_data.GrantedAccess
+  CallTrace:
+    - Event.EventData.CallTrace
+    - winlog.event_data.CallTrace
+  PipeName:
+    - Event.EventData.PipeName
+    - winlog.event_data.PipeName
+  QueryName:
+    - Event.EventData.QueryName
+    - winlog.event_data.QueryName
+  DestinationIp:
+    - Event.EventData.DestinationIp
+    - winlog.event_data.DestinationIp
+  DestinationPort:
+    - Event.EventData.DestinationPort
+    - winlog.event_data.DestinationPort
+  DestinationHostname:
+    - Event.EventData.DestinationHostname
+    - winlog.event_data.DestinationHostname
+  SourceIp:
+    - Event.EventData.SourceIp
+    - winlog.event_data.SourceIp
+  Initiated:
+    - Event.EventData.Initiated
+    - winlog.event_data.Initiated

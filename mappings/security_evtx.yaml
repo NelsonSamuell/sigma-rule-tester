@@ -1,0 +1,94 @@
+name: security_evtx
+description: Windows Security channel events exported from EVTX to JSON
+fields:
+  EventID:
+    - Event.System.EventID
+    - Event.System.EventID.#text
+    - winlog.event_id
+  Channel:
+    - Event.System.Channel
+    - winlog.channel
+  Computer:
+    - Event.System.Computer
+    - winlog.computer_name
+  SubjectUserName:
+    - Event.EventData.SubjectUserName
+    - winlog.event_data.SubjectUserName
+  SubjectDomainName:
+    - Event.EventData.SubjectDomainName
+    - winlog.event_data.SubjectDomainName
+  SubjectLogonId:
+    - Event.EventData.SubjectLogonId
+    - winlog.event_data.SubjectLogonId
+  TargetUserName:
+    - Event.EventData.TargetUserName
+    - winlog.event_data.TargetUserName
+  TargetDomainName:
+    - Event.EventData.TargetDomainName
+    - winlog.event_data.TargetDomainName
+  TargetLogonId:
+    - Event.EventData.TargetLogonId
+    - winlog.event_data.TargetLogonId
+  LogonType:
+    - Event.EventData.LogonType
+    - winlog.event_data.LogonType
+  LogonProcessName:
+    - Event.EventData.LogonProcessName
+    - winlog.event_data.LogonProcessName
+  AuthenticationPackageName:
+    - Event.EventData.AuthenticationPackageName
+    - winlog.event_data.AuthenticationPackageName
+  WorkstationName:
+    - Event.EventData.WorkstationName
+    - winlog.event_data.WorkstationName
+  IpAddress:
+    - Event.EventData.IpAddress
+    - winlog.event_data.IpAddress
+  IpPort:
+    - Event.EventData.IpPort
+    - winlog.event_data.IpPort
+  Status:
+    - Event.EventData.Status
+    - winlog.event_data.Status
+  SubStatus:
+    - Event.EventData.SubStatus
+    - winlog.event_data.SubStatus
+  FailureReason:
+    - Event.EventData.FailureReason
+    - winlog.event_data.FailureReason
+  NewProcessName:
+    - Event.EventData.NewProcessName
+    - winlog.event_data.NewProcessName
+  ParentProcessName:
+    - Event.EventData.ParentProcessName
+    - winlog.event_data.ParentProcessName
+  ProcessName:
+    - Event.EventData.ProcessName
+    - winlog.event_data.ProcessName
+  CommandLine:
+    - Event.EventData.CommandLine
+    - winlog.event_data.CommandLine
+  ServiceName:
+    - Event.EventData.ServiceName
+    - winlog.event_data.ServiceName
+  ServiceFileName:
+    - Event.EventData.ServiceFileName
+    - winlog.event_data.ServiceFileName
+  ShareName:
+    - Event.EventData.ShareName
+    - winlog.event_data.ShareName
+  RelativeTargetName:
+    - Event.EventData.RelativeTargetName
+    - winlog.event_data.RelativeTargetName
+  ObjectName:
+    - Event.EventData.ObjectName
+    - winlog.event_data.ObjectName
+  ObjectType:
+    - Event.EventData.ObjectType
+    - winlog.event_data.ObjectType
+  AccessMask:
+    - Event.EventData.AccessMask
+    - winlog.event_data.AccessMask
+  PrivilegeList:
+    - Event.EventData.PrivilegeList
+    - winlog.event_data.PrivilegeList
