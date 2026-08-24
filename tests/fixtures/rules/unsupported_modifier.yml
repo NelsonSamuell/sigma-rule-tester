@@ -1,0 +1,15 @@
+title: Encoded PowerShell command line
+id: 3d8f4b52-7c6d-4e3a-9f2b-4a5b6c7d8e9f
+status: test
+description: Detects an encoded command line, using an encoding modifier this harness does not implement
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|base64offset|contains: 'whoami'
+  condition: selection
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

@@ -1,0 +1,22 @@
+title: Local account enumeration with net.exe
+id: 1b6f2d90-5f4a-4a1e-9c2b-7d8e9f0a1b2c
+status: test
+description: Detects net.exe listing local accounts, excluding the service account
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains: ' user'
+  filter:
+    User|endswith: '\svc_backup'
+  condition: selection and not filter
+falsepositives:
+  - Helpdesk scripts
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1087.001

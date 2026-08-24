@@ -1,0 +1,25 @@
+title: Hidden PowerShell process
+id: 2c7e3a41-6b5c-4d2f-8e1a-3f4b5c6d7e8f
+status: test
+description: Detects a hidden PowerShell process that is not started by the service manager
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  sel_powershell:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  sel_flags:
+    CommandLine|contains|all:
+      - ' -nop'
+      - ' -w hidden'
+  filter_service:
+    ParentImage|endswith: '\services.exe'
+  condition: 1 of sel_* and not filter_service
+falsepositives:
+  - Scheduled maintenance scripts
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

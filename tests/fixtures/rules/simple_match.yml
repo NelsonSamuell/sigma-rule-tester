@@ -1,0 +1,22 @@
+title: Whoami execution
+id: 8a1f1c74-3c0e-4f4c-9a2f-0a0b1c2d3e4f
+status: test
+description: Detects execution of whoami.exe, a common discovery step after access
+references:
+  - https://attack.mitre.org/techniques/T1033/
+author: sigma-rule-test-harness fixtures
+date: 2024/01/01
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    EventID: 1
+    Image|endswith: '\whoami.exe'
+  condition: selection
+falsepositives:
+  - Administrative scripts that report the running account
+level: low
+tags:
+  - attack.discovery
+  - attack.t1033

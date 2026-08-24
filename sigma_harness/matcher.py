@@ -197,7 +197,7 @@ def build_predicate(modifiers: Sequence[str], value: Any, field: str) -> Predica
 class FieldMatcher:
     """One `field|modifiers: value` pair from a search identifier."""
 
-    __slots__ = ("field", "modifiers", "conjunction", "_predicates")
+    __slots__ = ("field", "modifiers", "value", "conjunction", "_predicates")
 
     def __init__(self, field: str, modifiers: Sequence[str], value: Any) -> None:
         for modifier in modifiers:
@@ -205,6 +205,7 @@ class FieldMatcher:
                 raise UnsupportedFeature(f"unsupported modifier {modifier}")
         self.field = field
         self.modifiers = list(modifiers)
+        self.value = value
         self.conjunction = "all" in self.modifiers
         self._predicates = [
             build_predicate(self.modifiers, item, field) for item in _candidates(value)
