@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import time
+from collections import Counter
+from dataclasses import dataclass
+from dataclasses import field as dataclass_field
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
@@ -224,3 +227,47 @@ def run_cases(
     """Run every case in order."""
     for case in cases:
         yield run_case(case, rules_dir, mapping_override)
+
+
+@dataclass
+class ScanResult:
+    """What one debugging scan of a rule over an event file found."""
+
+    rule: CompiledRule
+    events: int = 0
+    matches: int = 0
+    samples: list[tuple[int, dict[str, Any]]] = dataclass_field(default_factory=list)
+    failed_searches: Counter = dataclass_field(default_factory=Counter)
+    failed_fields: dict[str, Counter] = dataclass_field(default_factory=dict)
+    unmapped_fields: list[str] = dataclass_field(default_factory=list)
+
+
+def scan_events(
+    rule: CompiledRule,
+    paths: Iterable[str],
+    mapping: FieldMapping,
+    sample_limit: int = 10,
+) -> ScanResult:
+    """Evaluate a rule over events, recording why non-matching events did not match."""
+    tracker = FieldTracker()
+    scan = ScanResult(rule=rule)
+    fields = rule.fields()
+    for path in paths:
+        for event in iter_events(path, mapping, tracker):
+            scan.events += 1
+            result = rule.evaluate(event, explain=True)
+            if result.matched:
+                scan.matches += 1
+                if len(scan.samples) < sample_limit:
+                    values = {name: event.field(name) for name in fields}
+                    scan.samples.append((scan.events, values))
+                continue
+            for name, matched in result.searches.items():
+                if matched:
+                    continue
+                scan.failed_searches[name] += 1
+                failure = result.failures.get(name)
+                if failure is not None:
+                    scan.failed_fields.setdefault(name, Counter())[failure] += 1
+    scan.unmapped_fields = tracker.unmapped()
+    return scan

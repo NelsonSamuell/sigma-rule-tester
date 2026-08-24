@@ -8,6 +8,8 @@ from sigma_harness.events import Event, FieldTracker, flatten, iter_events
 from sigma_harness.matcher import MISSING
 from sigma_harness.mapping import load_mapping
 from sigma_harness.models import Case, Expectation, InputError, RuleError, Status
+from sigma_harness.coverage import compute_coverage, corpus_techniques
+from sigma_harness.report import format_run, to_json
 from sigma_harness.runner import allowed_false_positives, load_cases, run_case
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -214,3 +216,40 @@ def test_rate_allowances():
     assert allowed_false_positives("1/1000", 500) == 0.5
     with pytest.raises(RuleError):
         allowed_false_positives("many", 10)
+
+
+def test_corpus_techniques_only_counts_technique_directories(tmp_path):
+    (tmp_path / "atomic" / "T1033").mkdir(parents=True)
+    (tmp_path / "atomic" / "T1087.001").mkdir()
+    (tmp_path / "baseline").mkdir()
+    assert corpus_techniques(tmp_path) == ["T1033", "T1087.001"]
+
+
+def test_coverage_separates_gaps_from_untested_rules(tmp_path):
+    for technique in ("T1033", "T1566.001"):
+        (tmp_path / technique).mkdir()
+    fired = run_case(make_case("simple_match.yml"))
+    untested = run_case(make_case("quantifier.yml", positives=[], expect=Expectation(0, 10)))
+    report = compute_coverage([fired, untested], tmp_path)
+    assert report.detection_gaps == ["T1566.001"]
+    assert [item.rule for item in report.untested_rules] == ["quantifier"]
+    assert report.untested_rules[0].techniques == ["T1059.001"]
+
+
+def test_report_lines_up_and_names_the_reason():
+    results = [run_case(make_case("wildcard_and_not.yml")), run_case(make_case("unsupported_modifier.yml"))]
+    text = format_run(results)
+    lines = text.splitlines()
+    assert lines[0].startswith("RESULT")
+    assert lines[1].startswith("FAIL_FALSE_POSITIVE")
+    assert "reason: 2 matches on baseline, allowed 0" in text
+    assert "base64offset" in text
+    assert "2 cases: 0 passed, 1 failed, 1 unsupported" in text
+
+
+def test_json_report_carries_every_section():
+    results = [run_case(make_case("simple_match.yml"))]
+    document = to_json(results, compute_coverage(results, None))
+    assert set(document) == {"cases", "summary", "unmapped_fields", "coverage"}
+    assert document["summary"]["passed"] == 1
+    assert document["cases"][0]["baseline_events"] == 14
