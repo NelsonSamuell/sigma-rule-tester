@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-rule-test-harness"
+version = "0.1.0"
+description = "Test harness that runs Sigma detection rules against log events"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+evtx = ["evtx>=0.8.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+sigma-test = "sigma_harness.cli:main"
+
+[tool.setuptools]
+packages = ["sigma_harness"]
+
+[tool.setuptools.package-data]
+sigma_harness = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

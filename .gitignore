@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Baseline and attack telemetry from a client environment stays out of this
+# repository. See corpus/README.md.
+corpus/private/
